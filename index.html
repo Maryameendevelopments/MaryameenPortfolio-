@@ -1,0 +1,878 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio . Header + Body + Footer + FAB</title>
+        <style>
+            /* ===== 1. RESET & BASE ====== */
+     * { 
+      margin: 0; 
+      padding: 0; 
+      box-sizing: border-box; 
+    } 
+ 
+    body { 
+      font-family: Arial, sans-serif; 
+      background: #f0f2f5; 
+      min-height: 100vh; 
+      display: flex; 
+      flex-direction: column; 
+      color: #333; 
+    } 
+ 
+    /* ===== 2. HEADER ===== */ 
+    .header { 
+      background: white; 
+      padding: 15px 20px; 
+      display: flex; 
+      align-items: center; 
+      justify-content: space-between; 
+      position: relative; 
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05); 
+      z-index: 200; 
+    } 
+ 
+    .logo { 
+      font-size: 24px; 
+      font-weight: bold; 
+      color: #333; 
+    } 
+ 
+    .controls { 
+      display: flex; 
+      align-items: center; 
+      gap: 15px; 
+    } 
+ 
+    .toggle-btn { 
+      background: none; 
+      border: 2px solid #ddd; 
+      border-radius: 30px; 
+      padding: 6px 12px; 
+      font-size: 14px; 
+      cursor: pointer; 
+      transition: all 0.2s; 
+    } 
+ 
+    .toggle-btn.active { 
+      background: #007bff; 
+      color: white; 
+      border-color: #007bff; 
+    } 
+ 
+    .hamburger { 
+      display: none; 
+      flex-direction: column; 
+      gap: 5px; 
+      background: none; 
+      border: none; 
+      cursor: pointer; 
+      padding: 5px; 
+    } 
+ 
+    .hamburger span { 
+      width: 25px; 
+      height: 3px; 
+      background: #333; 
+      border-radius: 2px; 
+      transition: 0.3s; 
+    } 
+ 
+    .hamburger.active span:nth-child(1) { 
+      transform: translateY(8px) rotate(45deg); 
+    } 
+ 
+    .hamburger.active span:nth-child(2) { 
+      opacity: 0; 
+    } 
+ 
+    .hamburger.active span:nth-child(3) { 
+      transform: translateY(-8px) rotate(-45deg); 
+    } 
+ 
+    .desktop-nav { 
+      display: none; 
+    } 
+ 
+    .desktop-nav ul { 
+      display: flex; 
+      list-style: none; 
+      gap: 25px; 
+    } 
+ 
+    .desktop-nav a { 
+      text-decoration: none; 
+      color: #333; 
+      font-size: 16px; 
+    } 
+ 
+    .desktop-nav a:hover { 
+      color: #007bff; 
+    } 
+ 
+    .mobile-menu { 
+      display: none; 
+      position: absolute; 
+      top: 100%; 
+      left: 0; 
+      width: 100%; 
+      background: white; 
+      box-shadow: 0 5px 10px rgba(0,0,0,0.1); 
+      z-index: 100; 
+    } 
+ 
+    .mobile-menu.open { 
+      display: block; 
+    } 
+ 
+    .mobile-menu ul { 
+      list-style: none; 
+      padding: 10px 0; 
+    } 
+ 
+    .mobile-menu li { 
+      border-bottom: 1px solid #eee; 
+    } 
+ 
+    .mobile-menu a { 
+      display: block; 
+      padding: 12px 20px; 
+      text-decoration: none; 
+      color: #333; 
+      font-size: 16px; 
+    } 
+ 
+    .mobile-menu a:hover { 
+      background: #f5f5f5; 
+    } 
+ 
+    @media (min-width: 768px) { 
+      .desktop-nav { display: block; } 
+      .hamburger { display: none; } 
+      .mobile-menu { display: none !important; } 
+    } 
+ 
+    @media (max-width: 767px) { 
+      .hamburger { display: flex; } 
+    } 
+ 
+    /* ===== 3. MAIN BODY (PORTFOLIO) ===== */ 
+    main { 
+      flex: 1; 
+    } 
+ 
+    .hero { 
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); 
+      color: white; 
+      padding: 80px 20px; 
+      text-align: center; 
+    } 
+ 
+    .hero h1 { 
+      font-size: 42px; 
+      margin-bottom: 15px; 
+    } 
+ 
+    .hero p { 
+      font-size: 18px; 
+      margin-bottom: 30px; 
+      opacity: 0.9; 
+    } 
+ 
+    .hero-btn { 
+      display: inline-block; 
+      background: white; 
+      color: #764ba2; 
+      padding: 12px 30px; 
+      border-radius: 30px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      transition: transform 0.2s; 
+    } 
+ 
+    .hero-btn:hover { 
+      transform: scale(1.05); 
+    } 
+ 
+    .about { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      padding: 70px 20px; 
+      display: flex; 
+      flex-wrap: wrap; 
+      align-items: center; 
+      gap: 40px; 
+    } 
+ 
+    .about-img { 
+      flex: 1 1 250px; 
+      height: 250px; 
+      background: #d1d5db; 
+      border-radius: 50%; 
+      max-width: 250px; 
+      margin: 0 auto; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 80px; 
+    } 
+ 
+    .about-text { 
+      flex: 2 1 350px; 
+    } 
+ 
+    .about-text h2 { 
+      font-size: 32px; 
+      margin-bottom: 15px; 
+      color: #1e293b; 
+    } 
+ 
+    .about-text p { 
+      line-height: 1.7; 
+      color: #555; 
+      margin-bottom: 15px; 
+    } 
+ 
+    .skills { 
+      background: white; 
+      padding: 70px 20px; 
+    } 
+ 
+    .skills-inner { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+    } 
+ 
+    .skills h2 { 
+      text-align: center; 
+      font-size: 32px; 
+      margin-bottom: 40px; 
+      color: #1e293b; 
+    } 
+ 
+    .skills-grid { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 20px; 
+      justify-content: center; 
+    } 
+ 
+    .skill-card { 
+      background: #f0f2f5; 
+      border-radius: 12px; 
+      padding: 25px 20px; 
+      text-align: center; 
+      flex: 1 1 150px; 
+      max-width: 200px; 
+      transition: transform 0.2s, box-shadow 0.2s; 
+    } 
+ 
+    .skill-card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 10px 20px rgba(0,0,0,0.08); 
+    } 
+ 
+    .skill-card .icon { 
+      font-size: 40px; 
+      margin-bottom: 10px; 
+    } 
+ 
+    .skill-card h3 { 
+      font-size: 18px; 
+      color: #1e293b; 
+      margin-bottom: 5px; 
+    } 
+ 
+    .skill-card p { 
+      font-size: 13px; 
+      color: #777; 
+    } 
+ 
+    .projects { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      padding: 70px 20px; 
+    } 
+ 
+    .projects h2 { 
+      text-align: center; 
+      font-size: 32px; 
+      margin-bottom: 40px; 
+      color: #1e293b; 
+    } 
+ 
+    .projects-grid { 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 25px; 
+      justify-content: center; 
+    } 
+ 
+    .project-card { 
+      background: white; 
+      border-radius: 12px; 
+      overflow: hidden; 
+      flex: 1 1 280px; 
+      max-width: 320px; 
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06); 
+      transition: transform 0.2s, box-shadow 0.2s; 
+    } 
+ 
+    .project-card:hover { 
+      transform: translateY(-5px); 
+      box-shadow: 0 12px 24px rgba(0,0,0,0.1); 
+    } 
+ 
+    .project-thumb { 
+      height: 160px; 
+      background: linear-gradient(135deg, #a5b4fc, #c4b5fd); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 50px; 
+    } 
+ 
+    .project-info { 
+      padding: 20px; 
+    } 
+ 
+    .project-info h3 { 
+      font-size: 18px; 
+      color: #1e293b; 
+      margin-bottom: 8px; 
+    } 
+ 
+    .project-info p { 
+      font-size: 14px; 
+      color: #666; 
+      line-height: 1.5; 
+      margin-bottom: 12px; 
+    } 
+ 
+    .project-tag { 
+      display: inline-block; 
+      background: #eef2ff; 
+      color: #4f46e5; 
+      font-size: 12px; 
+      padding: 4px 10px; 
+      border-radius: 20px; 
+      font-weight: bold; 
+    } 
+ 
+    .contact { 
+      background: #1e293b; 
+      color: white; 
+      padding: 70px 20px; 
+      text-align: center; 
+    } 
+ 
+    .contact h2 { 
+      font-size: 32px; 
+      margin-bottom: 15px; 
+    } 
+ 
+    .contact p { 
+      opacity: 0.85; 
+      margin-bottom: 30px; 
+      font-size: 16px; 
+    } 
+ 
+    .contact-btn { 
+      display: inline-block; 
+      background: #3b82f6; 
+      color: white; 
+      padding: 12px 30px; 
+      border-radius: 30px; 
+      text-decoration: none; 
+      font-weight: bold; 
+      transition: background 0.2s; 
+    } 
+ 
+    .contact-btn:hover { 
+      background: #2563eb; 
+    } 
+ 
+    /* ===== 4. FOOTER ===== */ 
+    .footer { 
+      background: #0f172a; 
+      color: #cbd5e1; 
+      padding: 40px 20px 20px; 
+    } 
+ 
+    .footer-inner { 
+      max-width: 1000px; 
+      margin: 0 auto; 
+      display: flex; 
+      flex-wrap: wrap; 
+      gap: 40px; 
+      justify-content: space-between; 
+    } 
+ 
+    .footer-col { 
+      flex: 1 1 180px; 
+    } 
+ 
+    .footer-col h3 { 
+      color: white; 
+      font-size: 16px; 
+      margin-bottom: 15px; 
+      font-weight: bold; 
+    } 
+ 
+    .footer-col ul { 
+      list-style: none; 
+    } 
+ 
+    .footer-col li { 
+      margin-bottom: 8px; 
+    } 
+ 
+    .footer-col a { 
+      color: #cbd5e1; 
+      text-decoration: none; 
+      font-size: 14px; 
+      transition: color 0.2s; 
+    } 
+ 
+    .footer-col a:hover { 
+      color: white; 
+    } 
+ 
+    .footer-col.about { 
+      flex: 2 1 260px; 
+    } 
+ 
+    .footer-col.about p { 
+      font-size: 14px; 
+      line-height: 1.6; 
+      color: #94a3b8; 
+    } 
+ 
+    .footer-bottom { 
+      max-width: 1000px; 
+      margin: 30px auto 0; 
+      padding-top: 20px; 
+      border-top: 1px solid #334155; 
+      display: flex; 
+      flex-wrap: wrap; 
+      justify-content: space-between; 
+      align-items: center; 
+      gap: 10px; 
+      font-size: 13px; 
+      color: #94a3b8; 
+    } 
+ 
+    .footer-social { 
+      display: flex; 
+      gap: 15px; 
+    } 
+ 
+    .footer-social a { 
+      color: #94a3b8; 
+      text-decoration: none; 
+      transition: color 0.2s; 
+    } 
+ 
+    .footer-social a:hover { 
+      color: white; 
+    } 
+ 
+    /* ===== 5. FLOATING ACTION BUTTON (FAB) ===== */ 
+    .fab-container { 
+      position: fixed; 
+      bottom: 30px; 
+      right: 30px; 
+      z-index: 999;            /* stays above everything */ 
+    } 
+ 
+    /* The main circle button */ 
+    .fab-main { 
+      width: 60px; 
+      height: 60px; 
+      border-radius: 50%; 
+      background: #25D366;     /* WhatsApp green */ 
+      color: white; 
+      border: none; 
+      font-size: 28px; 
+      cursor: pointer; 
+      box-shadow: 0 4px 15px rgba(0,0,0,0.25); 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      transition: transform 0.3s, background 0.3s; 
+      position: relative; 
+      z-index: 2; 
+    } 
+ 
+    .fab-main:hover { 
+      transform: scale(1.08); 
+    } 
+ 
+    /* Rotate the + icon into an X when open */ 
+    .fab-main.open { 
+      background: #333; 
+      transform: rotate(45deg); 
+    } 
+ 
+    /* The small action buttons (hidden by default) */ 
+    .fab-option { 
+      position: absolute; 
+      width: 50px; 
+      height: 50px; 
+      border-radius: 50%; 
+      color: white; 
+      display: flex; 
+      align-items: center; 
+      justify-content: center; 
+      font-size: 22px; 
+      text-decoration: none; 
+      box-shadow: 0 3px 10px rgba(0,0,0,0.2); 
+      opacity: 0; 
+      visibility: hidden; 
+      transform: scale(0.5) translate(0, 0); 
+      transition: all 0.3s ease; 
+      bottom: 5px;            /* start near the main button */ 
+      right: 5px; 
+    } 
+ 
+    /* Show options when container has .open */ 
+    .fab-container.open .fab-option { 
+      opacity: 1; 
+      visibility: visible; 
+      transform: scale(1) translate(0, 0); 
+    } 
+ 
+    /* Position each option above the main button */ 
+    .fab-container.open .fab-option.instagram { 
+      bottom: 75px; 
+      right: 5px; 
+      background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, 
+#bc1888); 
+    } 
+ 
+    .fab-container.open .fab-option.whatsapp { 
+      bottom: 135px; 
+      right: 5px; 
+      background: #25D366; 
+    } 
+ 
+    /* Small labels next to options (optional, nice touch) */ 
+    .fab-option .label { 
+      position: absolute; 
+      right: 60px; 
+      background: rgba(0,0,0,0.75); 
+      color: white; 
+      padding: 4px 10px; 
+      border-radius: 6px; 
+      font-size: 12px; 
+      white-space: nowrap; 
+      opacity: 0; 
+      transition: opacity 0.2s; 
+      pointer-events: none; 
+    } 
+ 
+    .fab-container.open .fab-option:hover .label { 
+      opacity: 1; 
+    } 
+ 
+    /* ===== 6. RESPONSIVE (mobile) ===== */ 
+    @media (max-width: 600px) { 
+      .hero h1 { font-size: 30px; } 
+      .hero p { font-size: 16px; } 
+ 
+      .footer-inner { 
+        flex-direction: column; 
+        gap: 25px; 
+      } 
+ 
+      .footer-bottom { 
+        flex-direction: column; 
+        text-align: center; 
+      } 
+ 
+      .about { 
+        flex-direction: column; 
+        text-align: center; 
+      } 
+ 
+      .fab-container { 
+        bottom: 20px; 
+        right: 20px; 
+      } 
+ 
+      .fab-main { 
+        width: 55px; 
+        height: 55px; 
+        font-size: 24px; 
+      } 
+ 
+      .fab-option { 
+        width: 45px; 
+        height: 45px; 
+        font-size: 20px; 
+      } 
+    } 
+  </style> 
+</head> 
+<body> 
+ 
+  <!-- ===== HEADER ===== --> 
+  <header class="header"> 
+    <div class="logo">MyPortfolio</div> 
+ 
+    <nav class="desktop-nav"> 
+      <ul> 
+        <li><a href="#about">About</a></li> 
+        <li><a href="#skills">Skills</a></li> 
+        <li><a href="#projects">Projects</a></li> 
+        <li><a href="#contact">Contact</a></li> 
+      </ul> 
+    </nav> 
+ 
+    <div class="controls"> 
+      <button class="toggle-btn" id="toggleBtn">🌙 Dark</button> 
+      <button class="hamburger" id="hamburgerBtn" aria-label="Menu"> 
+        <span></span> 
+        <span></span> 
+        <span></span> 
+      </button> 
+    </div> 
+ 
+    <nav class="mobile-menu" id="mobileMenu"> 
+      <ul> 
+        <li><a href="#about">About</a></li> 
+        <li><a href="#skills">Skills</a></li> 
+        <li><a href="#projects">Projects</a></li> 
+        <li><a href="#contact">Contact</a></li> 
+      </ul> 
+    </nav> 
+  </header> 
+ 
+  <!-- ===== MAIN BODY ===== --> 
+  <main> 
+ 
+    <section class="hero"> 
+      <h1>Hi, I'm Maryameen 👋</h1> 
+      <p>Web Developer &amp; Designer — I build clean, simple websites.</p> 
+      <a href="#projects" class="hero-btn">View My Work</a> 
+    </section> 
+ 
+    <section class="about" id="about"> 
+      <div><img src="img/WhatsApp Image 2026-12-08 at 5.24.48 PM.jpeg" width=200</div> 
+      <div class="about-text"> 
+        <h2>About Me</h2> 
+        <p> 
+          I'm a passionate web developer who loves turning ideas into reality. 
+          I enjoy teaching others how to code and building projects that make 
+          life a little easier. 
+        </p> 
+        <p> 
+          When I'm not coding, you'll find me reading, hiking, or experimenting 
+          with new design trends. I believe in learning by doing — which is why 
+          every project I build teaches me something new. 
+        </p> 
+      </div> 
+    </section> 
+ 
+    <section class="skills" id="skills"> 
+      <div class="skills-inner"> 
+        <h2>My Skills</h2> 
+        <div class="skills-grid"> 
+          <div class="skill-card"> 
+            <div class="icon">🌐</div> 
+            <h3>HTML</h3> 
+            <p>Structure &amp; semantics</p> 
+          </div> 
+          <div class="skill-card"> 
+            <div class="icon">🎨</div> 
+            <h3>CSS</h3> 
+            <p>Styling &amp; layout</p> 
+          </div> 
+          <div class="skill-card"> 
+            <div class="icon">⚡</div> 
+            <h3>JavaScript</h3> 
+            <p>Interactivity</p> 
+          </div> 
+          <div class="skill-card"> 
+            <div class="icon">📱</div> 
+            <h3>Responsive</h3> 
+            <p>Mobile-first design</p> 
+          </div> 
+        </div> 
+      </div> 
+    </section> 
+ 
+    <section class="projects" id="projects"> 
+      <h2>My Projects</h2> 
+      <div class="projects-grid"> 
+ 
+        <div class="project-card"> 
+          <div class="project-thumb">🛒</div> 
+          <div class="project-info"> 
+            <h3>Simple Shop</h3> 
+            <p>A clean e-commerce layout with product cards and a cart UI.</p> 
+            <span class="project-tag">HTML / CSS</span> 
+          </div> 
+        </div> 
+ 
+        <div class="project-card"> 
+          <div class="project-thumb">📝</div> 
+          <div class="project-info"> 
+            <h3>To-Do App</h3> 
+            <p>A beginner-friendly task manager with add, delete, and 
+filters.</p> 
+            <span class="project-tag">JavaScript</span> 
+          </div> 
+        </div> 
+ 
+        <div class="project-card"> 
+          <div class="project-thumb">🌤️</div> 
+          <div class="project-info"> 
+            <h3>Weather App</h3> 
+            <p>A simple weather dashboard that fetches live data from an API.</p> 
+            <span class="project-tag">API / JS</span> 
+          </div> 
+        </div> 
+ 
+      </div> 
+    </section> 
+ 
+    <section class="contact" id="contact"> 
+      <h2>Let's Work Together</h2> 
+      <p>Have a project in mind? I'd love to hear about it.</p> 
+      <a href="mailto:hello@example.com" class="contact-btn">Get In Touch</a> 
+    </section> 
+ 
+  </main> 
+ 
+  <!-- ===== FOOTER ===== --> 
+  <footer class="footer"> 
+    <div class="footer-inner"> 
+ 
+      <div class="footer-col about"> 
+        <h3>About</h3> 
+        <p> 
+          A simple portfolio built with plain HTML and CSS — perfect for 
+          learning the basics of web design. 
+        </p> 
+      </div> 
+ 
+      <div class="footer-col"> 
+        <h3>Quick Links</h3> 
+        <ul> 
+          <li><a href="#about">About</a></li> 
+          <li><a href="#skills">Skills</a></li> 
+          <li><a href="#projects">Projects</a></li> 
+          <li><a href="#contact">Contact</a></li> 
+        </ul> 
+      </div> 
+ 
+      <div class="footer-col"> 
+        <h3>Resources</h3> 
+        <ul> 
+          <li><a href="#">HTML Guide</a></li> 
+          <li><a href="#">CSS Guide</a></li> 
+          <li><a href="#">JS Basics</a></li> 
+          <li><a href="#">FAQ</a></li> 
+        </ul> 
+      </div> 
+ 
+      <div class="footer-col"> 
+        <h3>Contact</h3> 
+        <ul> 
+          <li>📍 isheri Opic INGRA Ogunstate.</li> 
+          <li>📧 odetolameenat333@gmail.com</li> 
+          <li>📞 08055760963</li> 
+          <li>ig - maryameentech</li>
+        </ul> 
+      </div> 
+ 
+    </div> 
+ 
+    <div class="footer-bottom"> 
+      <p>© 2025 MyPortfolio. All rights reserved.</p> 
+      <div class="footer-social"> 
+        <a href="#">Facebook</a> 
+        <a href="#">Twitter</a> 
+        <a href="#">Instagram</a> 
+      </div> 
+    </div> 
+  </footer> 
+ 
+  <!-- ===== FLOATING ACTION BUTTON (FAB) ===== --> 
+  <div class="fab-container" id="fabContainer"> 
+    <!-- Small action buttons --> 
+    <a href="https://wa.me/1234567890" target="_blank" class="fab-option 
+whatsapp" aria-label="Chat on WhatsApp"> 
+      💬 
+      <span class="label">WhatsApp</span> 
+    </a> 
+    <a href="https://instagram.com/yourhandle" target="_blank" class="fab-option 
+instagram" aria-label="Visit Instagram"> 
+      📸 
+      <span class="label">Instagram</span> 
+    </a> 
+ 
+    <!-- Main circle button --> 
+    <button class="fab-main" id="fabMain" aria-label="Open contact 
+options">+</button> 
+  </div> 
+ 
+  <!-- ===== JAVASCRIPT ===== --> 
+  <script> 
+    // --- Header: hamburger + toggle --- 
+    const hamburgerBtn = document.getElementById('hamburgerBtn'); 
+    const mobileMenu = document.getElementById('mobileMenu'); 
+    const toggleBtn = document.getElementById('toggleBtn'); 
+ 
+    hamburgerBtn.addEventListener('click', function() { 
+      hamburgerBtn.classList.toggle('active'); 
+      mobileMenu.classList.toggle('open'); 
+    }); 
+ 
+    toggleBtn.addEventListener('click', function() { 
+      toggleBtn.classList.toggle('active'); 
+      if (toggleBtn.classList.contains('active')) { 
+        toggleBtn.textContent = '☀️ Light'; 
+      } else { 
+        toggleBtn.textContent = '🌙 Dark'; 
+      } 
+    }); 
+ 
+    document.querySelectorAll('.mobile-menu a').forEach(function(link) { 
+      link.addEventListener('click', function() { 
+        hamburgerBtn.classList.remove('active'); 
+        mobileMenu.classList.remove('open'); 
+      }); 
+    }); 
+ 
+    window.addEventListener('resize', function() { 
+      if (window.innerWidth >= 768) { 
+        hamburgerBtn.classList.remove('active'); 
+        mobileMenu.classList.remove('open'); 
+      } 
+    }); 
+ 
+    // --- FAB: open/close the floating action button --- 
+    const fabContainer = document.getElementById('fabContainer'); 
+    const fabMain = document.getElementById('fabMain'); 
+ 
+    fabMain.addEventListener('click', function(e) { 
+      e.stopPropagation();                 // prevent document click from closing 
+immediately 
+fabContainer.classList.toggle('open'); 
+fabMain.classList.toggle('open'); 
+}); 
+// Close FAB when clicking outside of it 
+document.addEventListener('click', function(event) { 
+if (!fabContainer.contains(event.target)) { 
+fabContainer.classList.remove('open'); 
+fabMain.classList.remove('open'); 
+} 
+}); 
+</script> 
+</body> 
+</html>
+</body>
+</html>
